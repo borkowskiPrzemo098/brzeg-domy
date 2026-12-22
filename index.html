@@ -22,7 +22,7 @@
 
 <header class="gora">
   <a class="logo" href="#" aria-label="Brzeg, początek strony"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 12h13V3h15v9"/><path d="M2 18.5h30M8 24h18"/></svg>Brzeg</a>
-  <nav aria-label="Główna"><a href="#rzut">Wymiary</a><a href="#slonce">Słońce</a><a href="#domy">Gotowe domy</a></nav>
+  <nav aria-label="Główna"><a href="#rzut">Wymiary</a><a href="#slonce">Słońce</a><a href="#elewacje">Elewacje</a><a href="#domy">Gotowe domy</a></nav>
   <button class="guzik maly" data-otworz>Złóż swój dom</button>
 </header>
 
@@ -31,7 +31,7 @@
     <div class="hero-t">
       <h1>Złóż dom nad&nbsp;wodą</h1>
       <p>Dodaj pokoje, zmień elewację i&nbsp;zajrzyj do&nbsp;środka. Cenę i&nbsp;metraż zobaczysz od&nbsp;razu.</p>
-      <button class="guzik" data-otworz>Złóż swój dom</button>
+      <div class="hero-g"><button class="guzik" data-otworz>Złóż swój dom</button><a class="dalej-a" href="#sklad">Zobacz, z&nbsp;czego się składa<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10.5l6 6 6-6"/></svg></a></div>
     </div>
     <div class="hero-s">
       <label for="hg">Przesuń słońce</label><output id="hgo" for="hg">21:35</output>
@@ -39,16 +39,37 @@
     </div>
   </section>
 
+  <div class="film" id="film">
+    <section class="ujecie u1" id="sklad"><div class="kadr"><div class="tabl">
+      <h2>Przyjeżdża w&nbsp;częściach</h2>
+      <p>Każda część ma swoją cenę. Bierzesz tylko te, których potrzebujesz.</p>
+      <ul class="para" id="para"></ul>
+      <div class="razem"><span>Razem</span><strong class="licznik" id="fcena"></strong></div>
+    </div></div></section>
+    <section class="ujecie u2" id="wnetrze"><div class="kadr"><div class="tabl">
+      <h2>Zdejmij&nbsp;dach i&nbsp;wejdź</h2>
+      <p>Na&nbsp;parterze jest salon z&nbsp;jadalnią, kuchnia i&nbsp;sypialnia z&nbsp;osobną łazienką. Druga sypialnia czeka na&nbsp;piętrze.</p>
+      <button class="guzik" data-otworz>Urządź go po&nbsp;swojemu</button>
+    </div></div></section>
+    <section class="ujecie u3" id="dzien"><div class="kadr"><div class="tabl" id="zegar">
+      <h2>Przeżyj tu jeden dzień</h2>
+      <div class="zeg"><strong id="fgodz">8:35</strong><span>21&nbsp;czerwca</span></div>
+      <p id="fstan">Słońce jest jeszcze za&nbsp;domem.</p>
+      <div class="dzpas" aria-hidden="true"><i id="fpas"></i><b id="fpkt"></b></div>
+    </div></div></section>
+  </div>
+
   <section class="pas jasny" id="rzut">
     <div class="rz-t">
       <h2>Meble się zmieszczą. Sprawdziliśmy</h2>
-      <p>Rzut i&nbsp;dom w&nbsp;3D powstają z&nbsp;tych samych wymiarów. Łóżko ma obok siebie przejście, szafa miejsce na&nbsp;otwarcie drzwi, a&nbsp;schody trafiają dokładnie w&nbsp;piętro.</p>
+      <p>Wskaż pokój, a&nbsp;zobaczysz, co w&nbsp;nim stoi. Rzut i&nbsp;dom w&nbsp;3D powstają z&nbsp;tych samych wymiarów.</p>
       <div class="wybory"><fieldset class="seg"><legend>Sypialnie na parterze</legend><label><input type="radio" name="rs" value="1" checked><span>Jedna</span></label><label><input type="radio" name="rs" value="3"><span>Trzy</span></label></fieldset>
       <fieldset class="seg"><legend>Poziom</legend><label><input type="radio" name="rp" value="0" checked><span>Parter</span></label><label><input type="radio" name="rp" value="1"><span>Piętro</span></label></fieldset></div>
-      <dl class="fakty"><div><dt>Przejścia</dt><dd>min. 70&nbsp;cm</dd></div><div><dt>Między blatem a&nbsp;wyspą</dt><dd>120&nbsp;cm</dd></div><div><dt>Drzwi w&nbsp;świetle</dt><dd>80&nbsp;cm</dd></div><div><dt>Wysokość pokoi</dt><dd>270&nbsp;cm</dd></div></dl>
-      <p class="drobne">Sprawdziliśmy wszystkie 48 układów, które można tu złożyć: kolizje mebli, drzwi, okna i&nbsp;dojście do każdego pokoju.</p>
+      <div class="pokoj" id="pokoj" aria-live="polite"></div>
     </div>
     <div class="rz-r" id="rzutsvg"></div>
+    <dl class="fakty"><div><dd>70&nbsp;cm</dd><dt>najwęższe przejście obok mebli</dt></div><div><dd>120&nbsp;cm</dd><dt>między blatem a&nbsp;wyspą</dt></div><div><dd>80&nbsp;cm</dd><dt>światło drzwi w&nbsp;środku</dt></div><div><dd>270&nbsp;cm</dd><dt>wysokość pokoi</dt></div></dl>
+    <p class="drobne">Sprawdziliśmy wszystkie 48 układów, które można tu złożyć: kolizje mebli, drzwi, okna i&nbsp;dojście do każdego pokoju.</p>
   </section>
 
   <section class="pas ciemny" id="slonce">
@@ -59,12 +80,18 @@
     <button class="guzik" data-otworz="slonce">Zobacz to w&nbsp;3D</button>
   </section>
 
+  <section class="elew" id="elewacje">
+    <div class="el-g"><h2>Jeden dom, cztery elewacje</h2><button class="guzik" id="elbtn">Złóż swój dom</button></div>
+    <div class="el-o" id="elobraz"></div>
+    <div class="el-w" id="elwyb" role="radiogroup" aria-label="Elewacja"></div>
+  </section>
+
   <section class="pas jasny" id="domy">
     <h2>Zacznij od gotowego domu</h2>
     <div class="domy" id="listadomow"></div>
   </section>
 
-  <section class="koniec"><img src="foto/koniec.webp" alt="Dom z piętrem i sauną nad zimowym jeziorem" loading="lazy"><div><h2>Twój dom zmieści się w&nbsp;jednym linku</h2><p>Złóż go, skopiuj adres i&nbsp;wyślij rodzinie. Zobaczą dokładnie to samo.</p><button class="guzik" data-otworz>Złóż swój dom</button></div></section>
+  <section class="koniec" id="koniec"><img src="foto/koniec.webp" alt="Dom z piętrem i sauną nad zimowym jeziorem" loading="lazy"><div><h2>Twój dom zmieści się w&nbsp;jednym linku</h2><p>Złóż go, skopiuj adres i&nbsp;wyślij rodzinie. Zobaczą dokładnie to samo.</p><button class="guzik" data-otworz>Złóż swój dom</button></div></section>
   <footer><span class="logo"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 12h13V3h15v9"/><path d="M2 18.5h30M8 24h18"/></svg>Brzeg</span><p>Projekt pokazowy. Firma, oferta i&nbsp;ceny są przykładowe. Układy to koncepcja, a&nbsp;nie projekt budowlany: nie obejmują konstrukcji, instalacji ani pełnej zgodności z&nbsp;przepisami.</p></footer>
 </main>
 
