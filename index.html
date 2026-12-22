@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brzeg. Domy modułowe nad wodą</title>
+<meta name="description" content="Złóż dom modułowy w 3D: dodaj pokoje, zmień elewację, zajrzyj do środka i sprawdź, kiedy słońce wpada do salonu. Cena i metraż liczą się od razu.">
+<meta name="theme-color" content="#12211e">
+<meta property="og:title" content="Brzeg. Złóż swój dom nad wodą"><meta property="og:description" content="Konfigurator domu modułowego w 3D z ceną, wymiarami i prawdziwym słońcem."><meta property="og:type" content="website">
+<meta property="og:image" content="https://borkowskiprzemo098.github.io/brzeg-domy/foto/og.jpg"><meta property="og:url" content="https://borkowskiprzemo098.github.io/brzeg-domy/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312211e'/%3E%3Cpath d='M5 15h12V8h10v7' fill='none' stroke='%23f4b45f' stroke-width='3'/%3E%3Cpath d='M5 21h22M9 26h14' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonty/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<a class="pomin" href="#rzut">Przejdź do treści</a>
+<div class="scena" id="scena">
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="foto/start-tel.webp"><img class="plakat" src="foto/start.webp" alt="Drewniany dom modułowy z tarasem nad jeziorem o zmierzchu, w oknach pali się światło" fetchpriority="high"></picture>
+  <canvas id="plotno" aria-label="Dom w 3D. Przeciągnij, żeby go obrócić."></canvas>
+  <div class="etykiety" id="etykiety" aria-hidden="true"></div>
+</div>
+
+<header class="gora">
+  <a class="logo" href="#" aria-label="Brzeg, początek strony"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 12h13V3h15v9"/><path d="M2 18.5h30M8 24h18"/></svg>Brzeg</a>
+  <nav aria-label="Główna"><a href="#rzut">Wymiary</a><a href="#slonce">Słońce</a><a href="#domy">Gotowe domy</a></nav>
+  <button class="guzik maly" data-otworz>Złóż swój dom</button>
+</header>
+
+<main id="strona">
+  <section class="hero">
+    <div class="hero-t">
+      <h1>Złóż dom nad&nbsp;wodą</h1>
+      <p>Dodaj pokoje, zmień elewację i&nbsp;zajrzyj do&nbsp;środka. Cenę i&nbsp;metraż zobaczysz od&nbsp;razu.</p>
+      <button class="guzik" data-otworz>Złóż swój dom</button>
+    </div>
+    <div class="hero-s">
+      <label for="hg">Przesuń słońce</label><output id="hgo" for="hg">21:35</output>
+      <input type="range" id="hg" min="4" max="23" step="0.05" value="21.6">
+    </div>
+  </section>
+
+  <section class="pas jasny" id="rzut">
+    <div class="rz-t">
+      <h2>Meble się zmieszczą. Sprawdziliśmy</h2>
+      <p>Rzut i&nbsp;dom w&nbsp;3D powstają z&nbsp;tych samych wymiarów. Łóżko ma obok siebie przejście, szafa miejsce na&nbsp;otwarcie drzwi, a&nbsp;schody trafiają dokładnie w&nbsp;piętro.</p>
+      <div class="wybory"><fieldset class="seg"><legend>Sypialnie na parterze</legend><label><input type="radio" name="rs" value="1" checked><span>Jedna</span></label><label><input type="radio" name="rs" value="3"><span>Trzy</span></label></fieldset>
+      <fieldset class="seg"><legend>Poziom</legend><label><input type="radio" name="rp" value="0" checked><span>Parter</span></label><label><input type="radio" name="rp" value="1"><span>Piętro</span></label></fieldset></div>
+      <dl class="fakty"><div><dt>Przejścia</dt><dd>min. 70&nbsp;cm</dd></div><div><dt>Między blatem a&nbsp;wyspą</dt><dd>120&nbsp;cm</dd></div><div><dt>Drzwi w&nbsp;świetle</dt><dd>80&nbsp;cm</dd></div><div><dt>Wysokość pokoi</dt><dd>270&nbsp;cm</dd></div></dl>
+      <p class="drobne">Sprawdziliśmy wszystkie 48 układów, które można tu złożyć: kolizje mebli, drzwi, okna i&nbsp;dojście do każdego pokoju.</p>
+    </div>
+    <div class="rz-r" id="rzutsvg"></div>
+  </section>
+
+  <section class="pas ciemny" id="slonce">
+    <div class="sl-g"><h2>O&nbsp;której słońce wejdzie do&nbsp;salonu?</h2>
+      <div><p>Wybierz, w&nbsp;którą stronę dom ma patrzeć na&nbsp;wodę. Godziny liczymy z&nbsp;położenia Słońca nad Mazurami i&nbsp;głębokości okapu.</p>
+      <fieldset class="seg czworo" id="strony"><legend>Salon i&nbsp;taras na</legend></fieldset></div></div>
+    <div class="wykres" id="wykres"></div>
+    <button class="guzik" data-otworz="slonce">Zobacz to w&nbsp;3D</button>
+  </section>
+
+  <section class="pas jasny" id="domy">
+    <h2>Zacznij od gotowego domu</h2>
+    <div class="domy" id="listadomow"></div>
+  </section>
+
+  <section class="koniec"><img src="foto/koniec.webp" alt="Dom z piętrem i sauną nad zimowym jeziorem" loading="lazy"><div><h2>Twój dom zmieści się w&nbsp;jednym linku</h2><p>Złóż go, skopiuj adres i&nbsp;wyślij rodzinie. Zobaczą dokładnie to samo.</p><button class="guzik" data-otworz>Złóż swój dom</button></div></section>
+  <footer><span class="logo"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 12h13V3h15v9"/><path d="M2 18.5h30M8 24h18"/></svg>Brzeg</span><p>Projekt pokazowy. Firma, oferta i&nbsp;ceny są przykładowe. Układy to koncepcja, a&nbsp;nie projekt budowlany: nie obejmują konstrukcji, instalacji ani pełnej zgodności z&nbsp;przepisami.</p></footer>
+</main>
+
+<section class="konf" id="konf" aria-label="Konfigurator domu" inert>
+  <button class="wroc" id="wroc"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Wróć na stronę</button>
+  <div class="widoki seg" role="radiogroup" aria-label="Widok domu" id="widoki"></div>
+  <div class="panel">
+    <div class="zakl" role="tablist" aria-label="Etapy" id="zakl"></div>
+    <div class="tresc" id="tresc"></div>
+    <div class="suma"><div><span id="metraz"></span><strong id="cena" aria-live="polite"></strong></div><button class="guzik" id="dalej">Dalej</button></div>
+  </div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
